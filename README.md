@@ -26,6 +26,18 @@ If you want to play **WITH TOUCH CONTROLS, IT IS VERY IMPORTANT** that you read 
 
 ---
 
+## 📸 Mod Loader Screenshots
+
+| Mods | Hacks |
+| :---: | :---: |
+| ![Mods tab](screenshots/mods.jpg) | ![Hacks tab](screenshots/hacks.jpg) |
+
+| Settings | About |
+| :---: | :---: |
+| ![Settings tab](screenshots/settings.jpg) | ![About tab](screenshots/about.jpg) |
+
+---
+
 ## 🤝 Community & Bug Reports
 
 This project has been developed **entirely by myself alone**.
