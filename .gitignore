@@ -1,0 +1,54 @@
+# Android Studio / Gradle / CMake generated files
+.gradle/
+**/.gradle/
+
+build/
+**/build/
+
+.cxx/
+**/.cxx/
+
+.externalNativeBuild/
+**/.externalNativeBuild/
+
+# Native/CMake/Ninja generated files
+**/CMakeFiles/
+**/.ninja_deps
+**/.ninja_log
+**/build.ninja
+**/cmake_install.cmake
+**/CMakeCache.txt
+
+# Local Android config
+local.properties
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# APKs and release files
+APKs/
+*.apk
+*.aab
+
+# Signing keys
+*.jks
+*.keystore
+*.pem
+*.p12
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+
+# Desktop-only vendored libraries (not used by the Android build; FFmpeg comes
+# from the Prefab AAR). Kept in the working copy, not versioned.
+/libs/SDL3/
+/libs/ffmpeg/
+
+# OS files
+.DS_Store
+Thumbs.db

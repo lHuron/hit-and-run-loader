@@ -1,0 +1,140 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Version defaults to the current release; CI overrides them from the git tag
+// with -PversionName=... -PversionCode=...
+def appVersionName = project.findProperty("versionName") ?: "0.94"
+def appVersionCode = (project.findProperty("versionCode") ?: "9400").toInteger()
+
+// Optional release signing. In CI the keystore is restored from the
+// ANDROID_KEYSTORE_BASE64 secret and its path is exported as
+// ANDROID_KEYSTORE_PATH. Without it (local builds, forks without secrets)
+// the APKs are signed with the debug key so they are still installable.
+def releaseKeystorePath = System.getenv("ANDROID_KEYSTORE_PATH") ?: project.findProperty("ANDROID_KEYSTORE_PATH")
+
+android {
+    namespace = "org.libsdl.app"
+    compileSdkVersion 35
+    ndkVersion = "28.2.13676358"
+
+    defaultConfig {
+        applicationId "com.c4rlox.simpsons"
+        minSdkVersion 24
+        targetSdkVersion 35
+        versionCode appVersionCode
+        versionName appVersionName
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_PLATFORM=android-24",
+                        //"-DANDROID_STL=c++_static",
+                        "-DANDROID_STL=c++_shared",
+                        "-DANDROID=ON"
+                abiFilters 'armeabi-v7a', 'arm64-v8a'
+
+            }
+        }
+
+
+        //ndk {
+            //noinspection ChromeOsAbiSupport
+            //abiFilters 'armeabi-v7a', 'arm64-v8a'
+
+       // }
+
+    }
+
+    // Dos variantes: NTSC (por defecto en el juego) y PAL (EFIGS multi-idioma).
+    // Cada flavor recibe su propio -DSRR2_REGION y su propio directorio de build nativo.
+    flavorDimensions "region"
+    productFlavors {
+        ntsc {
+            dimension "region"
+            externalNativeBuild {
+                cmake {
+                    arguments "-DSRR2_REGION=NTSC"
+                }
+            }
+        }
+        pal {
+            dimension "region"
+            externalNativeBuild {
+                cmake {
+                    arguments "-DSRR2_REGION=PAL"
+                }
+            }
+        }
+    }
+
+    // ✅ CAMBIO 1: Activar Prefab para poder consumir AARs con paquetes C/C++ (como com.fpliu...:ffmpeg)
+    buildFeatures {
+        prefab true
+    }
+
+    signingConfigs {
+        if (releaseKeystorePath) {
+            release {
+                storeFile file(releaseKeystorePath)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: ""
+                keyAlias System.getenv("ANDROID_KEY_ALIAS") ?: ""
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: ""
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig releaseKeystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            debuggable true
+            jniDebuggable true
+        }
+        releaseWithLogs {
+            initWith release
+            debuggable true
+            jniDebuggable true
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    externalNativeBuild {
+        cmake {
+            path '../../CMakeLists.txt'
+            version "3.22.1"
+            //version "3.27.8"
+            //version "4.2.3"
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDir 'libs'
+        }
+    }
+
+    packagingOptions {
+        pickFirst 'lib/arm64-v8a/libc++_shared.so'
+        pickFirst 'lib/armeabi-v7a/libc++_shared.so'
+    }
+
+    lint {
+        abortOnError = false
+        // CI only needs the APKs; running lint on every release doubles build time
+        checkReleaseBuilds = false
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    //implementation 'com.github.tanersener:ffmpeg-kit:v4.5.LTS'
+    implementation 'com.fpliu.ndk.pkg.prefab.android.21:ffmpeg:6.0'
+}
