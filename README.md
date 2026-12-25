@@ -1,6 +1,12 @@
 # 🎮 Simpsons Hit & Run Android Port
 
-> 🧩 **Mod Loader — Guía en español:** [**Abrir MOD_LOADER_ES.md**](MOD_LOADER_ES.md)
+> [!NOTE]
+> **🧩 Mod Loader — Guía completa en español**
+>
+> Gestioná mods `.lmlm`, hacks integrados y sus opciones, compatibilidad y
+> diagnósticos, VFS, Lua y mucho más.
+>
+> 👉 **[Abrir MOD_LOADER_ES.md](MOD_LOADER_ES.md)**
 
 ![Cheatsheet](logos/LayoutVehiculo.jpeg)
 
